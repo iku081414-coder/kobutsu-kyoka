@@ -1,5 +1,5 @@
 // オフラインでも開けるように、画面のファイルだけをキャッシュする
-const CACHE = 'kyoka-v2';
+const CACHE = 'kyoka-v3';
 const FILES = ['./', 'index.html', 'style.css', 'kyoka.css', 'app.js', 'privacy.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -7,7 +7,7 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('kyoka-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 // ネット優先、つながらなければキャッシュ（更新がすぐ届くように）
